@@ -1,0 +1,57 @@
+.header-account-controls{display:flex;align-items:center;gap:12px;flex:none}
+.profile-button{width:44px;height:44px;flex:none;padding:3px;border:1px solid #c6a5f13d;border-radius:50%;color:#d8c7ed;background:radial-gradient(circle at 30% 20%,#cfadff18,#a1d9f505);display:grid;place-items:center}
+.profile-button:hover{border-color:#d8baff80;background:#c3a1f41a;color:#f5edff}
+.profile-visual{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.profile-person{width:22px;height:22px;fill:currentColor}
+.profile-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%}
+.profile-visual .profile-image[hidden],.profile-visual svg[hidden]{display:none}
+.site-menu-wrap{position:relative;margin-left:0}
+.site-menu-button{width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border:1px solid #c6a5f12e;border-radius:5px;color:#ddd0f0}
+.site-menu-button:hover,.site-menu-button[aria-expanded=true]{background:#c3a1f40d;border-color:#c6a5f154}
+.site-menu-button svg{width:16px;height:16px}
+.site-menu-panel{position:absolute;right:0;top:calc(100% + 15px);width:260px;padding:12px;background:linear-gradient(135deg,#20113d,#11082b);border:1px solid #ceb1f83d;border-radius:12px;box-shadow:0 22px 70px #030012b3;backdrop-filter:blur(24px);z-index:90}
+.site-menu-panel[hidden]{display:none}
+.site-menu-kicker{display:block;font-family:var(--mono);font-size:11px;letter-spacing:1.7px;color:#9d88b8;padding:10px 11px 14px}
+.site-menu-panel>a,.site-menu-panel>button{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:11px;border:0;margin:0;border-radius:5px;font-size:14px;text-align:left;color:#d6c8e7;background:transparent}
+.site-menu-panel>a:hover,.site-menu-panel>button:hover{background:#c6a9ef0d;color:#fff}
+.site-menu-panel .focus-button{justify-content:flex-start;gap:10px}.site-menu-panel .focus-button span{display:inline}
+.site-menu-panel small{font-family:var(--mono);font-size:11px;color:#8e7aa7}
+.site-menu-panel .menu-account{border-top:1px solid #c6a5f121;border-radius:0;margin-top:8px;padding-top:17px;min-height:51px}
+.site-menu-panel .menu-person{height:18px;width:18px;fill:currentColor;opacity:.75}
+dialog.signin-dialog{padding:0;width:min(470px,calc(100vw - 32px));max-height:calc(100dvh - 36px);border:1px solid #d6b2ff45;border-radius:20px;overflow:auto;background:radial-gradient(ellipse at 12% 0%,#42236370,transparent 58%),radial-gradient(ellipse at 100% 96%,#163c4b50,transparent 50%),#100827;box-shadow:0 35px 120px #020011aa;color:#f4edff}
+.signin-dialog::backdrop{background:#040013a6;backdrop-filter:blur(15px)}
+.signin-dialog[open]{animation:genie-dialog-enter .24s ease-out}
+@keyframes genie-dialog-enter{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.signin-close{position:absolute;right:18px;top:18px;z-index:1;width:34px;height:34px;border-radius:7px;display:grid;place-items:center;color:#b9a6d1}
+.signin-close:hover{background:#d2b6ff12;color:#fff}
+.signin-content{padding:43px 40px 33px}
+.signin-emblem{display:block;object-fit:contain;width:61.2px;height:66.3px;margin-bottom:25px;filter:drop-shadow(0 0 16px #bc83ff38)}
+.signin-kicker{display:block;font-family:var(--mono);font-size:11px;letter-spacing:2.1px;color:#b19acc;margin:0 0 12px}
+.signin-dialog h2{font-size:34px;font-weight:400;letter-spacing:-1.2px;line-height:1.17;margin:0 0 13px}
+.signin-dialog .signin-intro{font-size:16px;line-height:1.6;margin:0 0 27px;color:#b6a7ca;max-width:320px}
+.signin-providers{display:grid;gap:10px}
+.signin-provider{display:flex;align-items:center;gap:14px;min-height:51px;width:100%;padding:13px 16px;border:1px solid #cdb6eb2e;border-radius:8px;text-align:left;color:#dbd1ea;background:#c7b1e505;font-size:14px;line-height:1.3;transition:background .2s,border-color .2s,transform .2s}
+.signin-provider:hover{background:#c7b1e50e;border-color:#cdb6eb59;color:#fff}
+.signin-provider svg{flex:none;width:20px;height:20px}
+.signin-provider small{margin-left:auto;font-size:11px;color:#9b88b3;white-space:nowrap}
+.signin-provider.is-primary{background:#eee6fc;color:#211136;border-color:#eee6fc}
+.signin-provider.is-primary:hover{background:#fff;color:#211136;box-shadow:0 3px 30px #c9a9f514}
+.signin-provider.is-unavailable{border-style:dashed}
+.signin-status{font-size:13px!important;line-height:1.55!important;color:#c8b0e3!important;margin:14px 0 0!important;min-height:0}
+.signin-status:empty{display:none}
+.signin-dialog .signin-platform-note{font-size:12px;color:#9784ad;line-height:1.6;margin:16px 0 0}
+.signin-mode{border-top:1px solid #c9abe91a;margin-top:27px;padding-top:23px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:#a894c0}
+.signin-mode button{font-size:14px;color:#e0c6ff;padding:6px 2px}
+.signin-mode button:hover{color:#fff}
+.signin-account[hidden],.signin-choices[hidden]{display:none}
+.account-avatar{width:58px;height:58px;margin:5px 0 26px;border:1px solid #c6a5f13d;background:#c3a1f40d}
+.account-person{height:30px;width:30px;fill:#d6bafa;margin:0}
+.signin-dialog .account-email{font-size:14px;color:#ac98c4;margin:12px 0 28px;overflow-wrap:anywhere}
+.account-session-note{display:flex;align-items:center;gap:8px;color:#9bcaba;font-size:13px;margin:25px 0}
+.account-session-note svg{width:16px;height:16px}
+.account-actions{display:grid;gap:10px;margin-top:28px}
+.account-options{justify-content:center}
+.account-signout{font-size:14px;text-align:center;color:#ae99c1;padding:12px}
+.account-signout:hover{color:#fff}
+@media(max-width:650px){.site-menu-wrap{margin-left:0}.site-menu-panel{right:0;width:250px}.site-header nav{gap:14px}.signin-content{padding:38px 27px 28px}.signin-dialog h2{font-size:31px}.signin-provider{padding:13px 14px;gap:12px}.signin-dialog .signin-intro{font-size:16px}.signin-provider small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.signin-dialog[open]{animation:none}}

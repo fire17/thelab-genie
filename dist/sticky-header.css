@@ -1,0 +1,74 @@
+/* Reserve the original header height so scroll animation coordinates do not
+   change when the fixed bar becomes more compact. */
+:root {
+  --header-height-expanded: 95px;
+  --header-height-compact: 68px;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height-compact) + 20px);
+}
+
+.site-header-spacer {
+  height: var(--header-height-expanded);
+}
+
+.site-header {
+  --header-compression: 0;
+  position: fixed;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  height: calc(var(--header-height-expanded) - (var(--header-height-expanded) - var(--header-height-compact)) * var(--header-compression));
+  padding-inline: min(5.2%, 99.84px);
+  z-index: 50;
+  /* Keep navigation in its own paint layer while the stationary hero masks
+     animate over the continuously redrawn canvas backdrop. */
+  isolation: isolate;
+  transform: translateZ(0);
+  background: rgb(12 2 64 / calc(1 - .12 * var(--header-compression)));
+  border-bottom-color: rgb(207 185 255 / calc(.07 + .09 * var(--header-compression)));
+  box-shadow: 0 10px 32px rgb(3 0 18 / calc(.13 * var(--header-compression)));
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.site-header > .brand,
+.site-header > .header-account-controls {
+  flex-shrink: 0;
+}
+
+.is-focus .site-header-spacer {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --header-height-expanded: 82px;
+    --header-height-compact: 64px;
+  }
+}
+
+@media (max-width: 650px) {
+  :root {
+    --header-height-expanded: 76px;
+  }
+
+  .site-header {
+    padding-inline: 6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-padding-top: calc(var(--header-height-expanded) + 20px);
+  }
+
+  .site-header {
+    height: var(--header-height-expanded);
+    background: var(--ink);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

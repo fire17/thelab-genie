@@ -1,0 +1,55 @@
+/* Desktop keeps the original left-aligned composition. */
+.hero-copy #hero-title,
+.hero-copy .hero-description {
+  text-align: left;
+}
+
+.eyebrow-rule-right { display: none; }
+
+.hero-actions .primary-button,
+.hero-actions .github-button {
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.github-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border: 1px solid #c4a5f347;
+  border-radius: 4px;
+  color: #ded0ee;
+  background: #c4a5f308;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: color .2s, background .2s, border-color .2s;
+}
+
+.github-button svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+.github-button:hover { color: #fff; background: #c4a5f314; border-color: #c4a5f37a; }
+.github-button[aria-disabled=true] { cursor: default; opacity: .6; }
+
+@media (max-width: 650px) {
+  .hero-copy #hero-title,
+  .hero-copy .hero-description {
+    text-align: center;
+  }
+
+  .hero-copy #hero-eyebrow {
+    justify-content: center;
+    text-align: center;
+  }
+
+  #hero-eyebrow .small-rule { flex: 0 0 20px; }
+  #hero-eyebrow .eyebrow-rule-right { display: block; }
+
+  .hero-actions { justify-content: center; gap: 12px; }
+  .hero-actions .primary-button,
+  .hero-actions .github-button {
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+}

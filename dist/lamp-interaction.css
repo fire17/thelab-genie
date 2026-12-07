@@ -1,0 +1,36 @@
+/* The artwork keeps its original geometry. Only the visible lamp and flame
+   receive pointer input; the surrounding square does not cover other controls. */
+.lamp-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.lamp-hit-body, .lamp-hit-flame {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.lamp-hit-body {
+  clip-path: polygon(11% 34%,13% 28%,19% 24%,26% 23%,33% 27%,39% 34%,47% 33%,58% 36%,65% 43%,72% 47%,81% 46%,87% 48%,86% 52%,79% 55%,69% 62%,60% 69%,49% 75%,39% 74%,30% 70%,23% 63%,20% 53%,15% 49%,11% 42%);
+}
+.lamp-hit-flame {
+  clip-path: polygon(82% 29%,86% 32%,88% 36%,88% 39%,84% 41%,80% 43%,79% 46%,77% 44%,77% 41%,79% 38%,83% 35%,85% 32%);
+}
+.lamp-trigger:focus-visible { outline: none; }
+.lamp-trigger:focus-visible::after {
+  content: '';
+  position: absolute;
+  left: 24%;
+  top: 36%;
+  width: 48%;
+  height: 38%;
+  border: 2px solid var(--mint);
+  border-radius: 50%;
+}
+.is-editing-guides .lamp-hit-body, .is-editing-guides .lamp-hit-flame { pointer-events: none; }
